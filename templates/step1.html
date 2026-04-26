@@ -1,0 +1,82 @@
+<div class="header">
+🧠 تطبيق تشخيص اضطرابات التعلم - Orthophonie
+</div>
+
+<div class="progress-container">
+  <div class="progress-bar">
+    <div class="progress-fill"></div>
+  </div>
+</div>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>المرحلة 1 - المعلومات الإدارية</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<script>
+function toggleRelation() {
+    var acc = document.getElementById("accompagnateur").value;
+    var div = document.getElementById("relation_div");
+
+    if (acc === "آخر") {
+        div.style.display = "block";
+    } else {
+        div.style.display = "none";
+    }
+}
+</script>
+<body>
+
+<h2>🧾 أولا: المعلومات الإدارية</h2>
+
+<form method="POST" action="{{ url_for('step1') }}">
+
+<label>رقم الملف</label>
+<input type="text" name="numero_dossier" required>
+
+<label>تاريخ المقابلة</label>
+<input type="date" name="date_entretien" required>
+
+<label>اسم ولقب الطفل</label>
+<input type="text" name="nom_enfant" required>
+
+<label>تاريخ الميلاد</label>
+<input type="date" name="date_naissance">
+
+<label>العمر (سنة / شهر)</label>
+<input type="text" name="age" placeholder="مثال: 8 سنوات / 3 أشهر">
+
+<label>الجنس</label>
+<select name="sexe">
+  <option value="ذكر">ذكر</option>
+  <option value="أنثى">أنثى</option>
+</select>
+
+<label>العنوان</label>
+<input type="text" name="adresse">
+
+<label>رقم الهاتف</label>
+<input type="text" name="telephone">
+
+<label>الشخص المرافق</label>
+<select name="accompagnateur" id="accompagnateur" onchange="toggleRelation()">
+  <option value="الأب">الأب</option>
+  <option value="الأم">الأم</option>
+  <option value="الوصي">الوصي</option>
+  <option value="آخر">آخر</option>
+</select>
+
+<div id="relation_div" style="display:none;">
+  <label>صلة القرابة بالطفل</label>
+  <input type="text" name="relation">
+</div>
+
+<br><br>
+
+<button type="submit">التالي ➡️</button>
+
+</form>
+
+</body>
+</html>

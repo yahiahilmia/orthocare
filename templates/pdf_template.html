@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+
+<style>
+body {
+    font-family: "Tahoma", Arial;
+    direction: rtl;
+    text-align: right;
+    margin: 40px;
+    line-height: 1.8;
+}
+
+/* TITLE */
+h1 {
+    text-align: center;
+    color: #2c3e50;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 10px;
+}
+
+/* SECTION */
+h2 {
+    color: #2980b9;
+    margin-top: 30px;
+    border-right: 5px solid #3498db;
+    padding-right: 10px;
+}
+
+/* TABLE */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+td {
+    padding: 8px;
+    border-bottom: 1px solid #ddd;
+}
+
+.label {
+    font-weight: bold;
+    width: 40%;
+}
+
+.value {
+    width: 60%;
+}
+
+body {
+    font-family: Arial;
+    direction: rtl;
+    text-align: right;
+    margin: 40px;
+}
+
+/* TABLE = solution stable PDF */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    direction: ltr; /* 🔥 clé du problème */
+}
+
+td {
+    padding: 10px;
+    border-bottom: 1px solid #ccc;
+}
+
+/* LABEL à droite */
+.label {
+    font-weight: bold;
+    text-align: right;
+    width: 40%;
+}
+
+/* VALUE à gauche */
+.value {
+    text-align: left;
+    width: 60%;
+}
+
+/* TITRES */
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+h2 {
+    margin-top: 25px;
+    border-bottom: 2px solid #333;
+    padding-bottom: 5px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>📄 تقرير تقييم اضطرابات التعلم</h1>
+
+<!-- ================= STEP 1 ================= -->
+
+<h2>أولا: المعلومات الإدارية</h2>
+<table>
+<tr><td class="label">رقم الملف</td><td class="value">{{ data.numero_dossier or '-' }}</td></tr>
+<tr><td class="label">تاريخ المقابلة</td><td class="value">{{ data.date_entretien or '-' }}</td></tr>
+<tr><td class="label">اسم الطفل</td><td class="value">{{ data.nom_enfant or '-' }}</td></tr>
+<tr><td class="label">تاريخ الميلاد</td><td class="value">{{ data.date_naissance or '-' }}</td></tr>
+<tr><td class="label">العمر</td><td class="value">{{ data.age or '-' }}</td></tr>
+<tr><td class="label">الجنس</td><td class="value">{{ data.sexe or '-' }}</td></tr>
+<tr><td class="label">العنوان</td><td class="value">{{ data.adresse or '-' }}</td></tr>
+<tr><td class="label">الهاتف</td><td class="value">{{ data.telephone or '-' }}</td></tr>
+<tr><td class="label">المرافق</td><td class="value">{{ data.accompagnateur or '-' }}</td></tr>
+<tr><td class="label">صلة القرابة</td><td class="value">{{ data.relation or '-' }}</td></tr>
+</table>
+
+<!-- ================= STEP 2 ================= -->
+
+<h2>ثانيا: التاريخ العائلي</h2>
+<table>
+<tr><td class="label">عدد أفراد الأسرة</td><td class="value">{{ data.nombre_famille or '-' }}</td></tr>
+<tr><td class="label">ترتيب الطفل</td><td class="value">{{ data.ordre_enfant or '-' }}</td></tr>
+<tr><td class="label">تعليم الأب</td><td class="value">{{ data.education_pere or '-' }}</td></tr>
+<tr><td class="label">مهنة الأب</td><td class="value">{{ data.metier_pere or '-' }}</td></tr>
+<tr><td class="label">تعليم الأم</td><td class="value">{{ data.education_mere or '-' }}</td></tr>
+<tr><td class="label">مهنة الأم</td><td class="value">{{ data.metier_mere or '-' }}</td></tr>
+<tr><td class="label">صعوبات في العائلة</td><td class="value">{{ data.difficulte_famille or '-' }}</td></tr>
+<tr><td class="label">اضطرابات أخرى</td><td class="value">{{ data.troubles_famille or '-' }}</td></tr>
+<tr><td class="label">المناخ الأسري</td><td class="value">{{ data.climat or '-' }}</td></tr>
+<tr><td class="label">العلاقة مع الأب</td><td class="value">{{ data.relation_pere or '-' }}</td></tr>
+<tr><td class="label">العلاقة مع الأم</td><td class="value">{{ data.relation_mere or '-' }}</td></tr>
+</table>
+
+<!-- ================= STEP 3 ================= -->
+
+<h2>ثالثا: التطور الحسي الحركي</h2>
+<table>
+<tr><td class="label">الحمل</td><td class="value">{{ data.grossesse or '-' }}</td></tr>
+<tr><td class="label">نوع الولادة</td><td class="value">{{ data.type_naissance or '-' }}</td></tr>
+<tr><td class="label">الوزن عند الولادة</td><td class="value">{{ data.poids or '-' }}</td></tr>
+<tr><td class="label">الجلوس</td><td class="value">{{ data.assis or '-' }}</td></tr>
+<tr><td class="label">المشي</td><td class="value">{{ data.marche or '-' }}</td></tr>
+<tr><td class="label">أول كلمة</td><td class="value">{{ data.premier_mot or '-' }}</td></tr>
+<tr><td class="label">الجملة</td><td class="value">{{ data.phrase or '-' }}</td></tr>
+<tr><td class="label">تأخر لغوي</td><td class="value">{{ data.retard_langage or '-' }}</td></tr>
+</table>
+
+<!-- ================= STEP 4 ================= -->
+
+<h2>رابعا: التاريخ الطبي</h2>
+<table>
+<tr><td class="label">أمراض</td><td class="value">{{ data.maladie or '-' }}</td></tr>
+<tr><td class="label">استشفاء</td><td class="value">{{ data.hospitalisation or '-' }}</td></tr>
+<tr><td class="label">أدوية</td><td class="value">{{ data.medicaments or '-' }}</td></tr>
+<tr><td class="label">إصابة رأس</td><td class="value">{{ data.traumatisme or '-' }}</td></tr>
+<tr><td class="label">صرع</td><td class="value">{{ data.epilepsie or '-' }}</td></tr>
+<tr><td class="label">متابعة عصبية</td><td class="value">{{ data.neurologue or '-' }}</td></tr>
+</table>
+
+<!-- ================= STEP 5 ================= -->
+
+<h2>خامسا: سبب الإحالة</h2>
+<table>
+<tr><td class="label">مصدر الإحالة</td><td class="value">{{ data.referral or '-' }}</td></tr>
+<tr><td class="label">العلاج</td><td class="value">{{ data.therapy or '-' }}</td></tr>
+<tr><td class="label">مدة العلاج</td><td class="value">{{ data.therapy_duration or '-' }}</td></tr>
+<tr><td class="label">المستوى الدراسي</td><td class="value">{{ data.school_level or '-' }}</td></tr>
+<tr><td class="label">عمر ظهور الصعوبة</td><td class="value">{{ data.age_difficulty or '-' }}</td></tr>
+</table>
+
+<!-- ================= STEP 6 ================= -->
+
+<h2>سادسا: الأداء المدرسي</h2>
+<table>
+<tr><td class="label">مدة الصعوبات</td><td class="value">{{ data.duration_diff or '-' }}</td></tr>
+<tr><td class="label">نوع الدعم</td><td class="value">{{ data.support_type or '-' }}</td></tr>
+<tr><td class="label">مدة الدعم</td><td class="value">{{ data.support_duration or '-' }}</td></tr>
+<tr><td class="label">كثافة الدعم</td><td class="value">{{ data.support_intensity or '-' }}</td></tr>
+<tr><td class="label">السمع</td><td class="value">{{ data.hearing_call or '-' }}</td></tr>
+<tr><td class="label">البصر</td><td class="value">{{ data.glasses or '-' }}</td></tr>
+</table>
+
+<!-- ================= CONCLUSION ================= -->
+
+<h2>الخلاصة</h2>
+<p>
+تشير هذه المعطيات إلى ضرورة إجراء تقييم معمق باستخدام اختبارات معيارية
+لتحديد طبيعة الاضطراب ووضع خطة تدخل مناسبة.
+</p>
+
+</body>
+</html>

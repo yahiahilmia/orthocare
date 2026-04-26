@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>المرحلة 3 - التطور الحسي الحركي</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<h2>🧠 ثالثا: التطور الحسي الحركي</h2>
+
+<form method="POST">
+
+<!-- ========================= -->
+<h3>1. الحمل والولادة</h3>
+
+<label>هل كان الحمل طبيعيا؟</label>
+<select name="grossesse" id="grossesse" onchange="toggleGrossesse()">
+  <option value="نعم">نعم</option>
+  <option value="لا">لا</option>
+</select>
+
+<div id="grossesse_details" style="display:none;">
+  <label>اذكر المشاكل</label>
+  <input type="text" name="details_grossesse">
+</div>
+
+<label>نوع الولادة</label>
+<select name="type_naissance">
+  <option>طبيعية</option>
+  <option>قيصرية</option>
+  <option>مبكرة</option>
+</select>
+
+<label>هل حدثت مضاعفات أثناء الولادة؟</label>
+<select name="complications" id="complications" onchange="toggleComplications()">
+  <option value="لا">لا</option>
+  <option value="نعم">نعم</option>
+</select>
+
+<div id="complications_details" style="display:none;">
+  <label>اذكر المضاعفات</label>
+  <input type="text" name="details_complications">
+</div>
+
+<label>وزن الطفل عند الولادة (كغ)</label>
+<input type="text" name="poids">
+
+<!-- ========================= -->
+<h3>2. التطور الحسي الحركي</h3>
+
+<label>الجلوس دون مساعدة (بالأشهر)</label>
+<input type="number" name="assis">
+
+<label>المشي دون مساعدة (بالأشهر)</label>
+<input type="number" name="marche">
+
+<label>هل لاحظتم تأخرًا حركيًا؟</label>
+<select name="retard_moteur" id="retard_moteur" onchange="toggleMoteur()">
+  <option value="لا">لا</option>
+  <option value="نعم">نعم</option>
+</select>
+
+<div id="moteur_details" style="display:none;">
+  <label>اذكر التأخر</label>
+  <input type="text" name="details_moteur">
+</div>
+
+<!-- ========================= -->
+<h3>3. التطور اللغوي</h3>
+
+<label>عمر نطق الكلمات الأولى (أشهر)</label>
+<input type="number" name="premier_mot">
+
+<label>عمر تركيب جملة (سنوات)</label>
+<input type="number" name="phrase">
+
+<label>هل يوجد تأخر لغوي؟</label>
+<select name="retard_langage" id="retard_langage" onchange="toggleLangage()">
+  <option value="لا">لا</option>
+  <option value="نعم">نعم</option>
+</select>
+
+<div id="langage_details" style="display:none;">
+  <label>اذكر الصعوبات</label>
+  <input type="text" name="details_langage">
+</div>
+
+<!-- ========================= -->
+<h3>4. اللغة المستعملة في البيت</h3>
+
+<input type="checkbox" name="langue" value="فصحى"> عربية فصحى
+<input type="checkbox" name="langue" value="عامية"> عامية محلية
+<input type="checkbox" name="langue" value="أمازيغية"> أمازيغية
+<input type="checkbox" name="autre_langue_check" id="autre_langue"> لغات أخرى
+<input type="text" id="autre_langue_text" name="autre_langue" style="display:none;" placeholder="اذكر اللغة">
+
+<br><br>
+
+<input type="checkbox" name="multi_langue_check" id="multi_langue"> ثنائية / متعددة اللغات
+<input type="text" id="multi_langue_text" name="multi_langue" style="display:none;" placeholder="اذكر المزيج">
+
+<br><br>
+
+<button type="submit">التالي ➡️</button>
+
+</form>
+
+<!-- ================= JS ================= -->
+<script>
+
+function toggleGrossesse() {
+    let val = document.getElementById("grossesse").value;
+    document.getElementById("grossesse_details").style.display = (val === "لا") ? "block" : "none";
+}
+
+function toggleComplications() {
+    let val = document.getElementById("complications").value;
+    document.getElementById("complications_details").style.display = (val === "نعم") ? "block" : "none";
+}
+
+function toggleMoteur() {
+    let val = document.getElementById("retard_moteur").value;
+    document.getElementById("moteur_details").style.display = (val === "نعم") ? "block" : "none";
+}
+
+function toggleLangage() {
+    let val = document.getElementById("retard_langage").value;
+    document.getElementById("langage_details").style.display = (val === "نعم") ? "block" : "none";
+}
+
+function toggleAutreLangue() {
+    let checkbox = document.getElementById("autre_langue");
+    let input = document.getElementById("autre_langue_text");
+    input.style.display = checkbox.checked ? "block" : "none";
+}
+
+function toggleMultiLangue() {
+    let checkbox = document.getElementById("multi_langue");
+    let input = document.getElementById("multi_langue_text");
+    input.style.display = checkbox.checked ? "block" : "none";
+}
+
+</script>
+
+</body>
+</html>

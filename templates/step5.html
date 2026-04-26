@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>المرحلة 5</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<h2>خامسا: سبب الإحالة وطبيعة الشكوى</h2>
+
+<form method="POST">
+
+<!-- ================= 1 ================= -->
+<h3>1- مصدر الإحالة</h3>
+
+<select name="referral" id="referral" onchange="toggleReferral()">
+<option>الأسرة</option>
+<option>المعلم/المدرسة</option>
+<option>طبيب أطفال</option>
+<option>أخصائي آخر</option>
+</select>
+
+<div id="other_ref_div" style="display:none;">
+<input type="text" name="other_ref_detail" placeholder="اذكر الأخصائي">
+</div>
+
+<!-- ================= 2 ================= -->
+<h3>2- مهارات ما قبل أكاديمية</h3>
+
+<h4>المهارة الأولى: الوعي الصوتي</h4>
+<label>هل كان يستطيع طفلك أن يقول كلمة تشبه كلمة أخرى؟</label>
+<select name="q1"><option>نعم</option><option>أحياناً</option><option>لا</option></select>
+
+<label>هل كان يصفق بيديه مع كل مقطع في الكلمة؟</label>
+<select name="q2"><option>نعم</option><option>أحياناً</option><option>لا</option></select>
+
+<label>هل كان يفهم أنها تعني كلمة "شمس"؟</label>
+<select name="q3"><option>نعم</option><option>أحياناً</option><option>لا</option></select>
+
+<label>هل كان يحذف أول صوت من كلمة؟</label>
+<select name="q4"><option>نعم</option><option>أحياناً</option><option>لا</option></select>
+
+<label>هل كان يستطيع معرفة عدد المقاطع؟</label>
+<select name="q5"><option>نعم</option><option>أحياناً</option><option>لا</option></select>
+
+<h4>المهارة الثانية: التسمية السريعة</h4>
+<label>هل كان يسمي الألوان بسرعة؟</label>
+<select name="ran1"><option>نعم بسرعة</option><option>بطيء بعض الشيء</option><option>بطيء جداً ويتلعثم</option></select>
+
+<label>هل يتلعثم قبل التسمية؟</label>
+<select name="ran2"><option>نادراً</option><option>أحياناً</option><option>دائماً تقريباً</option></select>
+
+<label>كم يحتاج من الوقت؟</label>
+<select name="ran3"><option>أقل من 15 ثانية</option><option>15-30 ثانية</option><option>أكثر من 30 ثانية</option></select>
+
+<label>هل يخطئ في التسمية؟</label>
+<select name="ran4"><option>نادراً</option><option>أحياناً</option><option>كثيراً</option></select>
+
+<label>هل يتلعثم في العد؟</label>
+<select name="ran5"><option>لا، يعد بطلاقة</option><option>أحياناً</option><option>نعم دائماً</option></select>
+
+<h4>المهارة الثالثة: الذاكرة العاملة السمعية</h4>
+<label>هل ينفذ أمر من خطوتين؟</label>
+<select name="mem1"><option>نعم</option><option>ينسى خطوة أحياناً</option><option>ينسى دائماً</option></select>
+
+<label>هل ينسى أسماء الأشخاص؟</label>
+<select name="mem2"><option>يتذكر بسرعة</option><option>يحتاج تكراراً</option><option>لا يتذكر أبداً</option></select>
+
+<label>هل يكرر الأرقام بنفس الترتيب؟</label>
+<select name="mem3"><option>نعم</option><option>بترتيب مختلف</option><option>لا يتذكر</option></select>
+
+<label>هل يحفظ الأناشيد؟</label>
+<select name="mem4"><option>من مرة أو مرتين</option><option>5-6 مرات</option><option>لا يحفظ</option></select>
+
+<label>هل يتذكر 3 أشياء؟</label>
+<select name="mem5"><option>نعم</option><option>2 فقط</option><option>1 أو لا شيء</option></select>
+
+<h4>المهارة الرابعة: تاريخ الكلام واللغة</h4>
+
+<label>في أي عمر كان نطق أول كلمة (ماما، بابا)؟</label>
+<select name="lang1">
+<option>10-15 شهراً</option>
+<option>16-20 شهراً</option>
+<option>بعد 20 شهراً</option>
+</select>
+
+<label>في أي عمر كان يركب جملة من كلمتين؟</label>
+<select name="lang2">
+<option>18-24 شهراً</option>
+<option>25-30 شهراً</option>
+<option>بعد 30 شهراً</option>
+</select>
+
+<label>هل كان يخطئ في تركيب الجمل في عمر 4-5 سنوات؟</label>
+<select name="lang3">
+<option>لا، يتكلم جيداً</option>
+<option>أخطاء بسيطة</option>
+<option>أخطاء كثيرة</option>
+</select>
+
+<label>هل كان يلفظ الكلمات بشكل خاطئ غير معتاد؟</label>
+<select name="lang4">
+<option>لا</option>
+<option>أحياناً</option>
+<option>نعم كثيراً</option>
+</select>
+
+<label>هل كان يستطيع سرد قصة بسيطة؟</label>
+<select name="lang5">
+<option>نعم بطلاقة</option>
+<option>بصعوبة</option>
+<option>لا يستطيع</option>
+</select>
+
+<label>هل كان يحتاج الناس إلى ترجمة كلامه؟</label>
+<select name="lang6">
+<option>لا</option>
+<option>واضح</option>
+<option>أحياناً</option>
+<option>دائماً تقريباً</option>
+</select>
+
+<label>هل تلقى علاج نطق؟</label>
+<select name="therapy" id="therapy" onchange="toggleTherapy()">
+<option>لا</option>
+<option>نعم</option>
+</select>
+
+<div id="therapy_div" style="display:none;">
+<input type="text" name="therapy_duration" placeholder="مدة العلاج">
+</div>
+
+<!-- ===== المهارة الخامسة ===== -->
+<h4>المهارة الخامسة: التعلم الرمزي والمفاهيم الأساسية</h4>
+
+<label>كم حرفاً من الأبجدية كان يعرف طفلك؟ (عندما كان بعمر 5 سنوات فأكثر)</label>
+<select name="symb1">
+  <option>20 حرفاً فأكثر</option>
+  <option>10-19 حرفاً</option>
+  <option>أقل من 10 حروف</option>
+</select>
+
+<label>هل كان يخلط بين الحروف المتشابهة (ب، ت، ث) أو (ج، ح، خ)؟</label>
+<select name="symb2">
+  <option>نادراً</option>
+  <option>أحياناً</option>
+  <option>دائماً رغم التكرار</option>
+</select>
+
+<label>عندما كان يرى حرفاً، هل يستطيع أن يقول صوته؟ (س = /س/)</label>
+<select name="symb3">
+  <option>نعم لمعظم الحروف</option>
+  <option>لنصف الحروف</option>
+  <option>لعدد قليل جداً</option>
+</select>
+
+<label>هل كان يعرف الأرقام من 1 إلى 10؟</label>
+<select name="symb4">
+  <option>نعم كلها</option>
+  <option>يعرف بعضها</option>
+  <option>لا يعرفها</option>
+</select>
+
+<label>هل كان يفهم مفهوم "فوق/تحت" و"أمام/خلف"؟</label>
+<select name="symb5">
+  <option>نعم</option>
+  <option>أحياناً</option>
+  <option>لا</option>
+</select>
+
+<label>هل كان يفهم مفهوم "أمس/غداً" و"أول/آخر"؟</label>
+<select name="symb6">
+  <option>نعم</option>
+  <option>أحياناً</option>
+  <option>لا</option>
+</select>
+
+<label>هل كان يعرف أيام الأسبوع؟</label>
+<select name="symb7">
+  <option>نعم</option>
+  <option>يعرف بعضها</option>
+  <option>لا يعرفها</option>
+</select>
+
+<label>هل كان يكتب اسمه بشكل تقريبي؟</label>
+<select name="symb8">
+  <option>نعم</option>
+  <option>يحاول لكن غير واضح</option>
+  <option>لا يكتبه</option>
+</select>
+<!-- ===== المهارة السادسة ===== -->
+<h4>المهارة السادسة: المهارات الحركية الدقيقة</h4>
+
+<label>كيف كان يمسك القلم؟</label>
+<select name="motor1">
+  <option>قبضة ثلاثية الأصابع صحيحة</option>
+  <option>قبضة اليد</option>
+  <option>بطريقة أخرى غير صحيحة</option>
+</select>
+
+<label>هل كان يلون داخل الخطوط؟</label>
+<select name="motor2">
+  <option>نعم معظم الوقت</option>
+  <option>أحياناً</option>
+  <option>نادراً</option>
+</select>
+
+<label>هل كان يستخدم المقص بشكل جيد؟</label>
+<select name="motor3">
+  <option>نعم</option>
+  <option>بصعوبة</option>
+  <option>لا يستخدمه</option>
+</select>
+
+<label>هل كان يستطيع ربط الأزرار أو فتحها؟</label>
+<select name="motor4">
+  <option>نعم</option>
+  <option>بصعوبة</option>
+  <option>لا يستطيع</option>
+</select>
+
+<label>هل كان يستخدم السحاب (الزنار) بشكل صحيح؟</label>
+<select name="motor5">
+  <option>نعم</option>
+  <option>أحياناً يعلق</option>
+  <option>لا يستخدمه</option>
+</select>
+
+<label>كم مكعباً كان يستطيع بناءه في برج؟</label>
+<select name="motor6">
+  <option>6 فأكثر</option>
+  <option>4-6 مكعبات</option>
+  <option>أقل من 4</option>
+</select>
+
+<label>هل كان يرسم أشكالاً بسيطة (دائرة، مربع، مثلث) بشكل مفهوم؟</label>
+<select name="motor7">
+  <option>نعم</option>
+  <option>بشكل تقريبي</option>
+  <option>لا</option>
+</select>
+<!-- ================= المدرسة ================= -->
+<h3>3- خلال المرحلة المدرسية</h3>
+
+<label>متى لُوحظت أول مرة صعوبات الطفل في القراءة أو الكتابة؟</label>
+
+<label>العمر التقريبي (بالسنوات)</label>
+<input type="number" name="age_difficulty">
+
+<label>المستوى الدراسي عند ظهور الصعوبات</label>
+<input type="text" name="school_level">
+
+<br>
+
+<label>هل استمرت هذه الصعوبات لمدة 6 أشهر على الأقل رغم التدريس المنتظم أو المساعدة القائمة على الأدلة؟</label>
+<select name="duration_diff" id="duration_diff" onchange="toggleSupport()">
+  <option>نعم</option>
+  <option>لا</option>
+</select>
+
+<div id="support_details" style="display:none;">
+
+  <label>ما نوع المساعدة التي قُدمت (دروس دعم، برنامج علاجي، متابعة فردية…)</label>
+  <textarea name="support_type" rows="3"></textarea>
+
+  <label>مدة هذه المساعدة (أسابيع/أشهر)</label>
+  <input type="text" name="support_duration">
+
+  <label>كثافتها (عدد الحصص في الأسبوع ومدة كل حصة)</label>
+  <textarea name="support_intensity" rows="3"></textarea>
+
+</div>
+<!-- ================= الملاحظات ================= -->
+<h3>4- الملاحظات العيادية للمختص</h3>
+
+<h4>فحص السمع</h4>
+
+<label>مناداة الطفل خلال الحصة و نرى ردة الفعل</label>
+<select name="hearing_call">
+  <option>توجد استجابة</option>
+  <option>لا توجد استجابة</option>
+</select>
+
+<label>نقر على طاولة باليد</label>
+<select name="hearing_tap">
+  <option>توجد استجابة</option>
+  <option>لا توجد استجابة</option>
+</select>
+
+<h4>فحص البصر</h4>
+
+<label>هل يرتدي نظارات طبية؟</label>
+<select name="glasses">
+  <option>نعم</option>
+  <option>لا</option>
+</select>
+
+<label>وضعية جلوس الطفل</label>
+<select name="posture">
+  <option>عادية</option>
+  <option>منحني</option>
+</select>
+
+<label>الثقة بالنفس</label>
+<select name="confidence">
+  <option>توجد</option>
+  <option>لا توجد</option>
+</select>
+
+<label>طريقة مسك القلم</label>
+<select name="pen_grip">
+  <option>عادية</option>
+  <option>غير عادية</option>
+</select>
+
+<label>طريقة مسك الورقة</label>
+<select name="paper_grip">
+  <option>عادية</option>
+  <option>غير عادية</option>
+</select>
+
+<label>مكان بدأ الكتابة</label>
+<select name="start_position">
+  <option>في البداية</option>
+  <option>في الوسط</option>
+</select>
+
+<label>اتجاه الكتابة</label>
+<select name="writing_direction">
+  <option>من اليمين إلى اليسار</option>
+  <option>من اليسار إلى اليمين</option>
+</select>
+
+<label>طريقة الكتابة</label>
+<select name="writing_style">
+  <option>متواصلة</option>
+  <option>متقطعة</option>
+  <option>عدم إكمال السطر والتنقل إلى سطر آخر</option>
+</select>
+
+<label>التواجد في الفضاء</label>
+<select name="spatial_awareness">
+  <option>مكتسب</option>
+  <option>غير مكتسب</option>
+</select>
+<br><br>
+<button type="submit">التالي ➡️</button>
+
+</form>
+
+<script>
+function toggleReferral(){
+document.getElementById("other_ref_div").style.display =
+(document.getElementById("referral").value==="أخصائي آخر")?"block":"none";
+}
+
+function toggleTherapy(){
+document.getElementById("therapy_div").style.display =
+(document.getElementById("therapy").value==="نعم")?"block":"none";
+}
+
+function toggleSupport(){
+document.getElementById("support_details").style.display =
+(document.getElementById("duration_diff").value==="نعم")?"block":"none";
+}
+</script>
+
+</body>
+</html>

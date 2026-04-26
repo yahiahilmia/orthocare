@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>قائمة المرضى</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(to right, #dbeafe, #e0f2fe);
+    margin: 0;
+}
+
+.header {
+    background: linear-gradient(to right, #2563eb, #059669);
+    color: white;
+    padding: 15px;
+    text-align: center;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.container {
+    width: 90%;
+    margin: auto;
+    margin-top: 30px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+th {
+    background: #2563eb;
+    color: white;
+    padding: 10px;
+}
+
+td {
+    padding: 10px;
+    border: 1px solid #ccc;
+}
+
+tr:nth-child(even) {
+    background: #f9fafb;
+}
+
+a {
+    text-decoration: none;
+    color: green;
+    font-weight: bold;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+📋 قائمة المرضى
+</div>
+
+<div class="container">
+
+<h2 style="text-align:center;">📊 جميع الملفات المسجلة</h2>
+
+<table>
+
+<tr>
+<th>ID</th>
+<th>الاسم</th>
+<th>العمر</th>
+<th>عرض الملف</th>
+<th>حذف</th>
+</tr>
+
+{% for p in patients %}
+<tr>
+<td>{{ p.id }}</td>
+<td>{{ p.nom or "-" }}</td>
+<td>{{ p.age or "-" }}</td>
+
+<td>
+<a href="{{ url_for('patient_detail', id=p.id) }}">
+📄 عرض الملف
+</a>
+</td>
+<td>
+    <form action="/delete/{{ p.id }}" method="POST"
+          onsubmit="return confirm('هل أنت متأكد من الحذف؟');">
+        <button type="submit" style="background:red; color:white;">
+            🗑 حذف
+        </button>
+    </form>
+</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>Step 1 - المعلومات الإدارية</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #f1f5f9;
+}
+
+.header {
+    background: linear-gradient(to right, #2563eb, #059669);
+    color: white;
+    padding: 15px;
+    text-align: center;
+    font-size: 22px;
+}
+
+.container {
+    width: 80%;
+    margin: auto;
+}
+
+.section {
+    background: white;
+    margin-top: 30px;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.section h3 {
+    color: #2563eb;
+    border-bottom: 2px solid #2563eb;
+    padding-bottom: 5px;
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    margin: 10px 0;
+}
+
+.label {
+    font-weight: bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+ أولا المعلومات الإدارية
+</div>
+
+<div class="container">
+
+<div class="section">
+
+<h3>📋 Step 1: المعلومات الإدارية</h3>
+
+<div class="row"><div class="label">رقم الملف:</div><div>{{ data.get('numero_dossier') }}</div></div>
+<div class="row"><div class="label">تاريخ المقابلة:</div><div>{{ data.get('date_entretien') }}</div></div>
+<div class="row"><div class="label">اسم الطفل:</div><div>{{ data.get('nom_enfant') }}</div></div>
+<div class="row"><div class="label">تاريخ الميلاد:</div><div>{{ data.get('date_naissance')}}</div></div>
+<div class="row"><div class="label">العمر:</div><div>{{ data.get('age') }}</div></div>
+<div class="row"><div class="label">الجنس:</div><div>{{ data.get('sexe') }}</div></div>
+<div class="row"><div class="label">العنوان:</div><div>{{ data.get('adresse') }}</div></div>
+<div class="row"><div class="label">رقم الهاتف:</div><div>{{ data.get('telephone') }}</div></div>
+<div class="row"><div class="label">الشخص المرافق:</div><div>{{ data.get('accompagnateur') or '-' }}</div></div>
+<div class="row"><div class="label">صلة القرابة:</div><div>{{ data.get('relation') }}</div></div>
+
+<h3> ثانيا التاريخ العائلي</h3>
+
+<div class="row">
+  <div class="label">عدد أفراد الأسرة الإخوة والأخوات:</div>
+  <div>{{ data.get('nombre_famille') }}</div>
+</div>
+
+<div class="row">
+  <div class="label">ترتيب الطفل بين إخوته:</div>
+  <div>{{ data.get('ordre_enfant') }}</div>
+</div>
+
+<div class="row">
+  <div class="label">المستوى التعليمي للأب:</div>
+  <div>{{ data.get('education_pere')}}</div>
+</div>
+
+<div class="row">
+  <div class="label">مهنة الأب:</div>
+  <div>{{ data.get('metier_pere') }}</div>
+</div>
+
+<div class="row">
+  <div class="label">المستوى التعليمي للأم:</div>
+  <div>{{ data.get('education_mere')  }}</div>
+</div>
+
+<div class="row">
+  <div class="label">مهنة الأم:</div>
+  <div>{{ data.get('metier_mere') }}</div>
+</div>
+
+<div class="row">
+  <div class="label">هل توجد في الأسرة حالات صعوبات في القراءة أو صعوبات تعلم أخرى؟:</div>
+  <div>{{ data.get('difficulte_famille') }}</div>
+</div>
+
+<div class="row">
+  <div class="label">الأشخاص المعنيون:</div>
+  <div>{{ data.get('membre')}}</div>
+</div>
+
+<div class="row">
+  <div class="label">نوع الصعوبة:</div>
+  <div>{{ data.get('type_diff') }}</div>
+</div>
+
+<div class="row">
+  <div class="label">هل توجد في الأسرة اضطرابات أخرى :</div>
+  <div>{{ data.get('troubles_famille') }}</div>
+</div>
+
+<div class="row">
+  <div class="label">نوع الاضطرابات:</div>
+  <div>{{ data.get('trouble') }}</div>
+</div>
+
+<div class="row">
+  <div class="label">الجو الأسري العام:</div>
+  <div>{{ data.get('climat') }}</div>
+</div>
+
+<div class="row">
+  <div class="label">ملاحظات:</div>
+  <div>{{ data.get('remarques') }}</div>
+</div>
+
+<div class="row">
+  <div class="label">العلاقة بين الطفل و الاب:</div>
+  <div>{{ data.get('relation_pere') }}</div>
+</div>
+
+<div class="row">
+  <div class="label">العلاقة بين الطفل و الام:</div>
+  <div>{{ data.get('relation_mere') }}</div>
+</div>
+
+<h3>🧠 ثالثا التطور الحسي الحركي </h3>
+
+<!-- الحمل والولادة -->
+<div class="row">
+  <div class="label">هل كان الحمل طبيعي:</div>
+  <div>{{ data.get('grossesse') }}</div>
+</div>
+
+<div class="row">
+  <div class="label">تفاصيل الحمل:</div>
+  <div>{{ data.get('details_grossesse') }}</div>
+</div>
+
+<div class="row">
+  <div class="label">نوع الولادة:</div>
+  <div>{{ data.get('type_naissance') }}</div>
+</div>
+
+<div class="row">
+  <div class="label">هل حدثت مضاعفات أثناء الولادة:</div>
+  <div>{{ data.get('complications') }}</div>
+</div>
+
+<div class="row">
+  <div class="label">تفاصيل المضاعفات:</div>
+  <div>{{ data.get('details_complications') }}</div>
+</div>
+
+<div class="row">
+  <div class="label">وزن الطفل عند الولادة :</div>
+  <div>{{ data.get('poids') }}</div>
+</div>
+
+<!-- التطور الحسي حركي-->
+<div class="row">
+  <div class="label">الجلوس دون مساعدة:</div>
+  <div>{{ data.get('assis') }} شهر</div>
+</div>
+
+<div class="row">
+  <div class="label">المشي دون مساعدة:</div>
+  <div>{{ data.get('marche') }} شهر</div>
+</div>
+
+<div class="row">
+  <div class="label">هل لاحظتم تأخرًا حركيًا واضحًا؟:</div>
+  <div>{{ data.get('retard_moteur') }}</div>
+</div>
+
+<div class="row">
+  <div class="label">تفاصيل التأخر الحركي:</div>
+  <div>{{ data.get('details_moteur') }}</div>
+</div>
+
+<!-- التطور اللغوي -->
+<div class="row">
+  <div class="label">نطق الكلمات الأولى :</div>
+  <div>{{ data.get('premier_mot') }} شهر</div>
+</div>
+
+<div class="row">
+  <div class="label">تركيب جملة من كلمتين أو أكثر:</div>
+  <div>{{ data.get('phrase') }} سنة</div>
+</div>
+
+<div class="row">
+  <div class="label">هل كان هناك تأخر في الكلام أو صعوبات لغوية :</div>
+  <div>{{ data.get('retard_langage') }}</div>
+</div>
+
+<div class="row">
+  <div class="label">تفاصيل التأخر اللغوي:</div>
+  <div>{{ data.get('details_langage') }}</div>
+</div>
+
+<!-- اللغة -->
+<div class="row">
+  <div class="label">اللغة المستعملة مع الطفل في البيت:</div>
+  <div>{{ data.get('langue') }}</div>
+</div>
+
+<div class="row">
+  <div class="label">لغة أخرى:</div>
+  <div>{{ data.get('autre_langue') }}</div>
+</div>
+
+<div class="row">
+  <div class="label">ثنائية اللغة:</div>
+  <div>{{ data.get('multi_langue') }}</div>
+</div>
+<h3>رابعا: التاريخ الطبي والحسي والعصبي</h3>
+
+<!-- التاريخ الطبي العام -->
+<div class="row">
+  <div class="label">هل يعاني الطفل من أمراض:</div>
+  <div>{{ data.get('maladie') }}</div>
+</div>
+
+<div class="row">
+  <div class="label">تفاصيل الأمراض:</div>
+  <div>{{ data.get('details_maladie') }}</div>
+</div>
+
+<div class="row">
+  <div class="label">هل سبق له دخول المستشفى:</div>
+  <div>{{ data.get('hospitalisation') }}</div>
+</div>
+
+<div class="row">
+  <div class="label">تفاصيل الاستشفاء:</div>
+  <div>{{ data.get('details_hosp') }}</div>
+</div>
+
+<div class="row">
+  <div class="label">هل يتناول الطفل أدوية بصفة منتظمة؟:</div>
+  <div>{{ data.get('medicaments') }}</div>
+</div>
+
+<div class="row">
+  <div class="label">تفاصيل الأدوية:</div>
+  <div>{{ data.get('details_med') }}</div>
+</div>
+
+<!-- التاريخ العصبي -->
+<div class="row">
+  <div class="label">هل تعرض الطفل لإصابة على مستوى الرأس (سقوط، حادث)…؟</div>
+  <div>{{ data.get('traumatisme') }}</div>
+</div>
+
+<div class="row">
+  <div class="label">تاريخ الإصابة:</div>
+  <div>{{ data.get('date_trauma') }}</div>
+</div>
+
+<div class="row">
+  <div class="label">شدة الإصابة:</div>
+  <div>{{ data.get('trauma_severity') }}</div>
+</div>
+
+<div class="row">
+  <div class="label">نتائج الإصابة:</div>
+  <div>{{ data.get('trauma_result') }}</div>
+</div>
+
+<div class="row">
+  <div class="label">هل عانى الطفل من نوبات تشنج صرع أو فقدان وعي متكرر؟:</div>
+  <div>{{ data.get('epilepsie') }}</div>
+</div>
+
+<div class="row">
+  <div class="label">عدد النوبات:</div>
+  <div>{{ data.get('nb_crises') }}</div>
+</div>
+
+<div class="row">
+  <div class="label">مدة النوبات:</div>
+  <div>{{ data.get('duree_crises') }}</div>
+</div>
+
+<div class="row">
+  <div class="label">نوع النوبات:</div>
+  <div>{{ data.get('type_crises') }}</div>
+</div>
+
+<div class="row">
+  <div class="label">هل سبق أن تابع الطفل عند طبيب أعصاب؟:</div>
+  <div>{{ data.get('neurologue') }}</div>
+</div>
+
+<div class="row">
+  <div class="label">سبب المتابعة:</div>
+  <div>{{ data.get('details_neuro') }}</div>
+</div>
+
+<h3>خامسا سبب الإحالة وطبيعة الشكوى </h3>
+
+<!-- ================= مصدر الإحالة ================= -->
+<div class="row">
+  <div class="label">مصدر الإحالة:</div>
+  <div>{{ data.get('referral') }}</div>
+</div>
+
+<div class="row">
+  <div class="label">تفاصيل أخرى:</div>
+  <div>{{ data.get('other_ref_detail') }}</div>
+</div>
+<!-- ================= مهارات ما قبل الاكادمية================= -->
+<!-- ================= المهارة الأولى: الوعي الصوتي================= -->
+<h4>المهارة الأولى: الوعي الصوتي</h4>
+
+<div class="row"><div class="label">تشابه الكلمات:</div><div>{{ data.get('q1') }}</div></div>
+<div class="row"><div class="label">التصفيق للمقاطع:</div><div>{{ data.get('q2') }}</div></div>
+<div class="row"><div class="label">فهم الكلمة بأصوات منفصلة :</div><div>{{ data.get('q3') }}</div></div>
+<div class="row"><div class="label">حذف الصوت الأول:</div><div>{{ data.get('q4') }}</div></div>
+<div class="row"><div class="label">التمكن من عدد المقاطع:</div><div>{{ data.get('q5') }}</div></div>
+
+<!-- ================= التسمية السريعة ================= -->
+<h4>المهارة الثانية: التسمية السريعة </h4>
+
+<div class="row"><div class="label">تسمية الألوان:</div><div>{{ data.get('ran1') }}</div></div>
+<div class="row"><div class="label">التلعثم قبل التسمية:</div><div>{{ data.get('ran2') }}</div></div>
+<div class="row"><div class="label">الوقت لمعرفة صوراً لأشياء مألوفة :</div><div>{{ data.get('ran3') }}</div></div>
+<div class="row"><div class="label">الأخطاء في تسمية الأشياء:</div><div>{{ data.get('ran4') }}</div></div>
+<div class="row"><div class="label">التلعثم أو البطء في العد:</div><div>{{ data.get('ran5') }}</div></div>
+
+<!-- ================= الذاكرة ================= -->
+<h4>المهارة الثالثة: الذاكرة العاملة السمعية</h4>
+
+<div class="row"><div class="label">تنفيذ الأوامر:</div><div>{{ data.get('mem1') }}</div></div>
+<div class="row"><div class="label">نسيان أسماء الأشخاص:</div><div>{{ data.get('mem2') }}</div></div>
+<div class="row"><div class="label">إعادة الأرقام بنفس الترتيب :</div><div>{{ data.get('mem3') }}</div></div>
+<div class="row"><div class="label">حفظ الأناشيد القصيرة بسهولة :</div><div>{{ data.get('mem4') }}</div></div>
+<div class="row"><div class="label">تذكر 3 أشياء من غرفته :</div><div>{{ data.get('mem5') }}</div></div>
+
+<!-- ================= اللغة ================= -->
+<h4>المهارة الرابعة: تاريخ الكلام واللغة</h4>
+
+<div class="row"><div class="label">عمر نطق أول كلمة:</div><div>{{ data.get('lang1') }}</div></div>
+<div class="row"><div class="label">عمر كان تركيب جملة من كلمتين :</div><div>{{ data.get('lang2') }}</div></div>
+<div class="row"><div class="label">تواجد أخطاء في تركيب الجمل في عمر 4 الى 5 سنوات:</div><div>{{ data.get('lang3') }}</div></div>
+<div class="row"><div class="label">لفظ الكلمات بشكل خاطئ غير معتاد:</div><div>{{ data.get('lang4') }}</div></div>
+<div class="row"><div class="label">استطاعته لسرد قصة بسيطة عما حدث معه اليوم:</div><div>{{ data.get('lang5') }}</div></div>
+<div class="row"><div class="label">احتياجه الناس إلى ترجمة كلامه لأنه غير واضح:</div><div>{{ data.get('lang6') }}</div></div>
+
+<div class="row"><div class="label">تلقيه علاج نطق من قبل:</div><div>{{ data.get('therapy') }}</div></div>
+<div class="row"><div class="label">مدة العلاج:</div><div>{{ data.get('therapy_duration') }}</div></div>
+
+<!-- ================= المهارة الخامسة ================= -->
+<h4>المهارة الخامسة: التعلم الرمزي والمفاهيم الأساسية</h4>
+
+<div class="row"><div class="label">عدد الحروف الأبجدية عند عمر 5 سنوات فأكثر:</div><div>{{ data.get('symb1') }}</div></div>
+<div class="row"><div class="label">خلط بين الحروف الأبجدية:</div><div>{{ data.get('symb2') }}</div></div>
+<div class="row"><div class="label">معرفة أصوات الحروف:</div><div>{{ data.get('symb3') }}</div></div>
+<div class="row"><div class="label">معرفة الأرقام:</div><div>{{ data.get('symb4') }}</div></div>
+<div class="row"><div class="label">فهم المفاهيم المكانية:</div><div>{{ data.get('symb5') }}</div></div>
+<div class="row"><div class="label"> فهم المفاهيم الزمنية:</div><div>{{ data.get('symb6') }}</div></div>
+<div class="row"><div class="label">معرفة أيام الأسبوع:</div><div>{{ data.get('symb7') }}</div></div>
+<div class="row"><div class="label">معرفة كتابة اسمه:</div><div>{{ data.get('symb8') }}</div></div>
+
+<!-- ================= المهارات الحركية ================= -->
+<h4>االمهارة السادسة: المهارات الحركية الدقيقة</h4>
+
+<div class="row"><div class="label">كيفية مسك القلم:</div><div>{{ data.get('motor1') }}</div></div>
+<div class="row"><div class="label">التلوين داخل الخطوط :</div><div>{{ data.get('motor2') }}</div></div>
+<div class="row"><div class="label">معرفة استخدام المقص:</div><div>{{ data.get('motor3') }}</div></div>
+<div class="row"><div class="label">القدرة على ربط الأزرار:</div><div>{{ data.get('motor4') }}</div></div>
+<div class="row"><div class="label">معرفته لاستخدام السحاب:</div><div>{{ data.get('motor5') }}</div></div>
+<div class="row"><div class="label">عدد المكعبات لبنائه برج :</div><div>{{ data.get('motor6') }}</div></div>
+<div class="row"><div class="label">رسم اشكال بسيطة مفهومة :</div><div>{{ data.get('motor7') }}</div></div>
+
+<!-- ================= المدرسة ================= -->
+<h4>المرحلة المدرسية</h4>
+
+<div class="row"><div class="label">عمر ظهور الصعوبة في القراءة أو الكتابة:</div><div>{{ data.get('age_difficulty') }}</div></div>
+<div class="row"><div class="label">المستوى الدراسي عند ظهور الصعوبات:</div><div>{{ data.get('school_level') }}</div></div>
+<div class="row"><div class="label">مدة الصعوبات 6 أشهر على الأقل :</div><div>{{ data.get('duration_diff') }}</div></div>
+<div class="row"><div class="label">نوع المساعدة التي قُدمت :</div><div>{{ data.get('support_type') }}</div></div>
+<div class="row"><div class="label">o	مدة هذه المساعدة أسابيع،أشهر:</div><div>{{ data.get('support_duration') }}</div></div>
+<div class="row"><div class="label">كثافة الدعم عدد الحصص في الأسبوع ومدة كل حصة:</div><div>{{ data.get('support_intensity') }}</div></div>
+
+<!-- ================= ملاحظات المختص ================= -->
+<h4>الملاحظات العيادية للمختص</h4>
+
+<div class="row"><div class="label">استجابة السمع:</div><div>{{ data.get('hearing_call') }}</div></div>
+<div class="row"><div class="label">نقر الطاولة:</div><div>{{ data.get('hearing_tap') }}</div></div>
+<div class="row"><div class="label">ارتداء نظارات:</div><div>{{ data.get('glasses') }}</div></div>
+<div class="row"><div class="label">وضعية الجلوس:</div><div>{{ data.get('posture') }}</div></div>
+<div class="row"><div class="label">الثقة بالنفس:</div><div>{{ data.get('confidence') }}</div></div>
+<div class="row"><div class="label">طريقة مسك القلم:</div><div>{{ data.get('pen_grip') }}</div></div>
+<div class="row"><div class="label">طريقة مسك الورقة:</div><div>{{ data.get('paper_grip') }}</div></div>
+<div class="row"><div class="label"> مكان بداية الكتابة:</div><div>{{ data.get('start_position') }}</div></div>
+<div class="row"><div class="label">اتجاه الكتابة:</div><div>{{ data.get('writing_direction') }}</div></div>
+<div class="row"><div class="label">طريقة الكتابة:</div><div>{{ data.get('writing_style') }}</div></div>
+<div class="row"><div class="label">التواجد  في الفضاء:</div><div>{{ data.get('spatial_awareness') }}</div></div>
+
+
+<h3> سادسا: التاريخ المدرسي والأداء الأكاديمي  </h3>
+
+<!-- المسار الدراسي -->
+<div class="row"><div class="label">عمر دخول المدرسة:</div><div>{{ data.get('school_start_age') }}</div></div>
+<div class="row"><div class="label">المستوى الدراسي الحالي:</div><div>{{ data.get('current_level') }}</div></div>
+
+<div class="row"><div class="label">إعادة السنة:</div><div>{{ data.get('repeat') }}</div></div>
+<div class="row"><div class="label">السنة المعادة:</div><div>{{ data.get('repeat_years') }}</div></div>
+<div class="row"><div class="label">سبب الإعادة حسب رأي الأسرة :</div><div>{{ data.get('repeat_reason') }}</div></div>
+
+<div class="row"><div class="label">الغياب لفترات طويلة:</div><div>{{ data.get('absence') }}</div></div>
+<div class="row"><div class="label">تفاصيل الغياب:</div><div>{{ data.get('absence_details') }}</div></div>
+
+<div class="row"><div class="label">تغيير المدارس في المسار الدراسي:</div><div>{{ data.get('multi_school') }}</div></div>
+<div class="row"><div class="label">سبب التغيير:</div><div>{{ data.get('school_change_reason') }}</div></div>
+
+<!-- الدعم -->
+<div class="row"><div class="label">استفادة الطفل من دروس دعم او حصص تقوية:</div><div>{{ data.get('support') }}</div></div>
+<div class="row"><div class="label">المواد:</div><div>{{ data.get('subjects') }}</div></div>
+<div class="row"><div class="label">مادة أخرى:</div><div>{{ data.get('other_subject') }}</div></div>
+<div class="row"><div class="label">مدة الدعم:</div><div>{{ data.get('support_duration') }}</div></div>
+<div class="row"><div class="label">هل كان فيه تحسن:</div><div>{{ data.get('improvement') }}</div></div>
+
+<!-- التقييم -->
+<div class="row"><div class="label">تقارير المعلمين:</div><div>{{ data.get('reports') }}</div></div>
+<div class="row"><div class="label">هل صعوبات الطفل بارزة مقارنة بزملائه:</div><div>{{ data.get('compare') }}</div></div>
+<div class="row"><div class="label">الاستجابة للدعم:</div><div>{{ data.get('class_support') }}</div></div>
+
+<div class="row"><div class="label">مشاكل سلوكية:</div><div>{{ data.get('behavior') }}</div></div>
+<div class="row"><div class="label">تفاصيل السلوك:</div><div>{{ data.get('behavior_details') }}</div></div>
+
+<!-- الأداء الأكاديمي -->
+<h4>الأداء الأكاديمي</h4>
+<h4>تقييم الأستاذة  لمستوى الطفل:</h4>
+<div class="row"><div class="label">طبيعة الصعوبات في المهارات الأكاديمية الأساسية :</div><div>{{ data.get('difficulty') }}</div></div>
+<div class="row"><div class="label">صعوبات أخرى:</div><div>{{ data.get('other_difficulty') }}</div></div>
+
+<div class="row"><div class="label">مدى تأثير الصعوبات على الأداء المدرسي:</div><div>{{ data.get('impact') }}</div></div>
+
+<div class="row"><div class="label">هل مستوى الطفل في القراءة أقل بكثير من المتوقع لعمره/مستواه الدراسي:</div><div>{{ data.get('reading_level') }}</div></div>
+<div class="row"><div class="label">منذ متى:</div><div>{{ data.get('since_when') }}</div></div>
+
+<div class="row"><div class="label">هل الطفل اثناء القراءة يبذل جهدا و يشعر بالتعب:</div><div>{{ data.get('fatigue') }}</div></div>
+<div class="row"><div class="label">مدى سرعة القراءة لدى طفل :</div><div>{{ data.get('speed') }}</div></div>
+<div class="row"><div class="label">اثتاء القراءة هل يكرر المقاطع و يفقد مكان القراءة:</div><div>{{ data.get('repeat_reading') }}</div></div>
+
+<div class="row"><div class="label">سلوك الطفل داخل القسم:</div><div>{{ data.get('class_behavior') }}</div></div>
+<div class="row"><div class="label">طبيعة علاقاته بزملائه:</div><div>{{ data.get('social') }}</div></div>
+
+<!-- رأي المختص -->
+<h4>رأي المختص البيداعوجي</h4>
+
+<div class="row"><div class="label">هل البرنامج الدراسي بالنسبة للطفل:</div><div>{{ data.get('program') }}</div></div>
+<div class="row"><div class="label">مدى كفاءة الاستاذ في ايصال المعلومة للطفل:</div><div>{{ data.get('teacher') }}</div></div>
+<div class="row"><div class="label">سلوك الطفل داخل المدرسة:</div><div>{{ data.get('school_behavior') }}</div></div>
+
+<h2>🧠 التشخيص الأولي</h2>
+
+<div class="row">
+    <div class="label">النتيجة</div>
+    <div class="value">{{ conclusion }}</div>
+</div>
+
+<div class="row">
+    <div class="label">عدد المؤشرات</div>
+    <div class="value">{{ score }}/4</div>
+</div>
+
+{% for r in resultats %}
+<div class="row">
+    <div class="value">{{ r }}</div>
+</div>
+{% endfor %}
+</div>
+
+</div>
+<hr>
+
+<a href="{{ url_for('generate_pdf', id=patient.id) }}">
+    📄 تحميل PDF
+</a>
+<a href="{{ url_for('generate_pdf_v2', id=patient.id) }}" target="_blank">
+    📄 تحميل التقرير PDF
+</a>
+</body>
+</html>

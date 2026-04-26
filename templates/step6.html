@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>المرحلة 6</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<h2>سادسا: التاريخ المدرسي والأداء الأكاديمي</h2>
+
+<form method="POST" action="{{ url_for('step6') }}">
+
+<!-- ================= 1 ================= -->
+<h3>1- المسار الدراسي</h3>
+
+<label>عمر دخول المدرسة</label>
+<input type="number" name="school_start_age" placeholder="بالسنوات">
+
+<label>المستوى الدراسي الحالي</label>
+<input type="text" name="current_level">
+
+<!-- إعادة السنة -->
+<label>هل أعاد الطفل سنة دراسية واحدة أو أكثر؟</label>
+<select id="repeat" name="repeat" onchange="toggleRepeat()">
+<option>لا</option>
+<option>نعم</option>
+</select>
+
+<div id="repeat_div" style="display:none;">
+<label>أي سنة/سنوات؟</label>
+<input type="text" name="repeat_years">
+
+<label>ما السبب حسب رأي الأسرة/المدرسة؟</label>
+<input type="text" name="repeat_reason">
+</div>
+
+<!-- الغياب -->
+<label>هل تغيب الطفل عن المدرسة لفترات طويلة؟</label>
+<select id="absence" name="absence" onchange="toggleAbsence()">
+<option>لا</option>
+<option>نعم</option>
+</select>
+
+<div id="absence_div" style="display:none;">
+<input type="text" name="absence_details" placeholder="المدة والسبب">
+</div>
+
+<!-- تغيير المدارس -->
+<label>هل درس الطفل في عدة مدارس؟</label>
+<select id="multi_school" name="multi_school" onchange="toggleSchool()">
+<option>لا</option>
+<option>نعم</option>
+</select>
+
+<div id="school_div" style="display:none;">
+<input type="text" name="school_change_reason" placeholder="سبب تغيير المدرسة">
+</div>
+
+<!-- الدعم -->
+<label>هل يتلقى دروس دعم؟</label>
+<select id="support" name="support" onchange="toggleSupport()">
+<option>لا</option>
+<option>نعم</option>
+</select>
+
+<div id="support_div" style="display:none;">
+
+<label>في أي مواد؟</label>
+<label><input type="checkbox" name="subjects" value="لغة"> اللغة</label>
+<label><input type="checkbox" name="subjects" value="قراءة"> القراءة</label>
+<label><input type="checkbox" name="subjects" value="رياضيات"> الرياضيات</label>
+<label><input type="checkbox" name="subjects" value="أخرى"> أخرى</label>
+
+<input type="text" name="other_subject" placeholder="اذكر المادة">
+
+<label>منذ متى وكم مرة في الأسبوع؟</label>
+<input type="text" name="support_duration">
+
+<label>هل لاحظتم تحسنًا؟</label>
+<select name="improvement">
+<option>نعم</option>
+<option>إلى حد ما</option>
+<option>لا</option>
+</select>
+
+</div>
+
+<!-- تقارير -->
+<label>هل توجد تقارير من المعلمين؟</label>
+<select name="reports">
+<option>نعم</option>
+<option>لا</option>
+</select>
+
+<!-- مقارنة -->
+<label>هل صعوبات الطفل بارزة مقارنة بزملائه؟</label>
+<select name="compare">
+<option>نعم</option>
+<option>لا</option>
+</select>
+
+<label>هل استجاب لمحاولات الدعم داخل القسم؟</label>
+<select name="class_support">
+<option>نعم</option>
+<option>إلى حد ما</option>
+<option>لا</option>
+</select>
+
+<!-- السلوك -->
+<label>هل توجد مشاكل سلوكية؟</label>
+<select id="behavior" name="behavior" onchange="toggleBehavior()">
+<option>لا</option>
+<option>نعم</option>
+</select>
+
+<div id="behavior_div" style="display:none;">
+<input type="text" name="behavior_details" placeholder="اذكر المشاكل">
+</div>
+
+<!-- ================= 2 ================= -->
+<h3>2- الأداء الأكاديمي حسب المواد</h3>
+
+<label>طبيعة الصعوبات (يمكن اختيار أكثر من خيار)</label>
+
+<label><input type="checkbox" name="difficulty" value="قراءة"> قراءة بطيئة</label>
+<label><input type="checkbox" name="difficulty" value="فهم"> فهم المعنى</label>
+<label><input type="checkbox" name="difficulty" value="إملاء"> إملاء</label>
+<label><input type="checkbox" name="difficulty" value="كتابة"> تعبير كتابي</label>
+<label><input type="checkbox" name="difficulty" value="شفهي"> تعبير شفهي</label>
+<label><input type="checkbox" name="difficulty" value="أخرى"> أخرى</label>
+
+<input type="text" name="other_difficulty" placeholder="اذكر الصعوبة">
+
+<label>مدى التأثير</label>
+<select name="impact">
+<option>خفيفة</option>
+<option>متوسطة</option>
+<option>شديدة</option>
+</select>
+
+<label>هل مستوى القراءة أقل من المتوقع؟</label>
+<select id="reading_level" name="reading_level" onchange="toggleReading()">
+<option>لا</option>
+<option>نعم</option>
+</select>
+
+<div id="reading_div" style="display:none;">
+<input type="text" name="since_when" placeholder="منذ متى">
+</div>
+
+<label>هل يبذل جهداً أثناء القراءة؟</label>
+<select name="fatigue">
+<option>نعم</option>
+<option>لا</option>
+</select>
+
+<label>سرعة القراءة</label>
+<select name="speed">
+<option>سريعة</option>
+<option>بطيئة</option>
+</select>
+
+<label>هل يكرر المقاطع أو يفقد السطر؟</label>
+<select name="repeat_reading">
+<option>نعم</option>
+<option>لا</option>
+</select>
+
+<label>سلوك الطفل داخل القسم</label>
+<select name="class_behavior">
+<option>عادي</option>
+<option>عدواني</option>
+</select>
+
+<label>علاقاته بزملائه</label>
+<select name="social">
+<option>اجتماعي</option>
+<option>انطوائي</option>
+</select>
+
+<!-- ================= 3 ================= -->
+<h3>3- رأي المختص البيداغوجي</h3>
+
+<label>البرنامج الدراسي</label>
+<select name="program">
+<option>ملائم</option>
+<option>غير ملائم</option>
+</select>
+
+<label>كفاءة الأستاذ</label>
+<select name="teacher">
+<option>متمكن</option>
+<option>غير متمكن</option>
+</select>
+
+<label>سلوك الطفل داخل المدرسة</label>
+<select name="school_behavior">
+<option>عادي</option>
+<option>عدواني</option>
+</select>
+
+<br><br>
+<button type="submit">عرض النتيجة ➡️</button>
+</form>
+
+<script>
+function toggleRepeat(){
+document.getElementById("repeat_div").style.display =
+(document.getElementById("repeat").value==="نعم")?"block":"none";
+}
+function toggleAbsence(){
+document.getElementById("absence_div").style.display =
+(document.getElementById("absence").value==="نعم")?"block":"none";
+}
+function toggleSchool(){
+document.getElementById("school_div").style.display =
+(document.getElementById("multi_school").value==="نعم")?"block":"none";
+}
+function toggleSupport(){
+document.getElementById("support_div").style.display =
+(document.getElementById("support").value==="نعم")?"block":"none";
+}
+function toggleBehavior(){
+document.getElementById("behavior_div").style.display =
+(document.getElementById("behavior").value==="نعم")?"block":"none";
+}
+function toggleReading(){
+document.getElementById("reading_div").style.display =
+(document.getElementById("reading_level").value==="نعم")?"block":"none";
+}
+</script>
+
+</body>
+</html>

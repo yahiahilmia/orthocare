@@ -1,0 +1,157 @@
+/* ===== GLOBAL ===== */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    direction: rtl;
+    margin: 0;
+    padding: 0;
+
+    background: linear-gradient(135deg, #e0f2fe, #ecfdf5);
+}
+
+/* ===== HEADER ===== */
+.header {
+    background: linear-gradient(90deg, #2563eb, #059669);
+    color: white;
+    padding: 15px;
+    text-align: center;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* ===== PROGRESS BAR ===== */
+.progress-container {
+    width: 90%;
+    margin: 20px auto;
+}
+
+.progress-bar {
+    height: 12px;
+    background: #d1d5db;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 60%; /* change حسب step */
+    background: linear-gradient(90deg, #2563eb, #22c55e);
+}
+
+/* ===== FORM CARD ===== */
+form {
+    background: white;
+    width: 85%;
+    max-width: 900px;
+    margin: auto;
+    padding: 25px;
+
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+/* ===== TITRES ===== */
+h2 {
+    text-align: center;
+    color: #1e3a8a;
+}
+
+h3 {
+    color: #2563eb;
+    border-left: 5px solid #22c55e;
+    padding-left: 10px;
+}
+
+h4 {
+    color: #059669;
+}
+
+/* ===== INPUT ===== */
+input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+
+    border-radius: 10px;
+    border: 1px solid #d1d5db;
+
+    transition: 0.3s;
+}
+
+input:focus, select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 5px rgba(37,99,235,0.4);
+}
+
+/* ===== BUTTON ===== */
+button {
+    margin-top: 20px;
+    width: 100%;
+    padding: 12px;
+
+    background: linear-gradient(90deg, #2563eb, #22c55e);
+    color: white;
+
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    transform: scale(1.03);
+}
+
+
+.label {
+    font-weight: bold;
+    width: 50%;
+}
+
+.value {
+    width: 50%;
+    text-align: left;
+}
+
+body {
+    font-family: Arial;
+    direction: rtl;
+    text-align: right;
+    margin: 40px;
+}
+
+/* TABLE = solution stable PDF */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    direction: ltr; /* 🔥 clé du problème */
+}
+
+td {
+    padding: 10px;
+    border-bottom: 1px solid #ccc;
+}
+
+/* LABEL à droite */
+.label {
+    font-weight: bold;
+    text-align: right;
+    width: 40%;
+}
+
+/* VALUE à gauche */
+.value {
+    text-align: left;
+    width: 60%;
+}
+
+/* TITRES */
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+h2 {
+    margin-top: 25px;
+    border-bottom: 2px solid #333;
+    padding-bottom: 5px;
+}

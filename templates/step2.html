@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>Step 2</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="header">📋 Step 2 - التاريخ العائلي</div>
+
+<form method="POST" action="{{ url_for('step2') }}">
+<h3>👨‍👩‍👧 معلومات الأسرة</h3>
+
+<label>عدد أفراد الأسرة</label>
+<input type="number" name="nombre_famille">
+
+<label>ترتيب الطفل بين إخوته</label>
+<input type="number" name="ordre_enfant">
+
+<label>المستوى التعليمي للأب</label>
+<input type="text" name="education_pere">
+
+<label>مهنة الأب</label>
+<input type="text" name="metier_pere">
+
+<label>المستوى التعليمي للأم</label>
+<input type="text" name="education_mere">
+
+<label>مهنة الأم</label>
+<input type="text" name="metier_mere">
+
+<h3>⚠️ وجود صعوبات في العائلة</h3>
+
+<label>هل توجد صعوبات في العائلة؟</label>
+<select name="difficulte_famille">
+<option value="">اختر</option>
+<option value="نعم">نعم</option>
+<option value="لا">لا</option>
+</select>
+
+<label>الأشخاص المعنيون</label>
+<input type="text" name="membre">
+
+<label>نوع الصعوبة</label>
+<input type="text" name="type_diff">
+
+<h3>🧠 اضطرابات أخرى</h3>
+
+<label>هل توجد اضطرابات أخرى؟</label>
+<select name="troubles_famille">
+<option value="">اختر</option>
+<option value="نعم">نعم</option>
+<option value="لا">لا</option>
+</select>
+
+<label>نوع الاضطراب</label>
+<input type="text" name="trouble">
+
+<h3>الجو الأسري</h3>
+
+<select name="climat">
+  <option>مستقر</option>
+  <option>صراعات متكررة</option>
+  <option>انفصال/طلاق</option>
+</select>
+
+<label>ملاحظات</label>
+<input type="text" name="remarques">
+
+<!-- 10 -->
+<h3>العلاقة مع الأب</h3>
+
+<select name="relation_pere">
+  <option>جيدة</option>
+  <option>متوسطة</option>
+  <option>ضعيفة</option>
+</select>
+
+<!-- 11 -->
+<h3>العلاقة مع الأم</h3>
+
+<select name="relation_mere">
+  <option>جيدة</option>
+  <option>متوسطة</option>
+  <option>ضعيفة</option>
+</select>
+<button type="submit">➡️ التالي</button>
+
+</form>
+
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>المرحلة 4 - التاريخ الطبي</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<h2>🧠 رابعا: التاريخ الطبي والحسي والعصبي</h2>
+
+<form method="POST">
+
+<!-- ================= التاريخ الطبي العام ================= -->
+<h3>1- التاريخ الطبي العام</h3>
+
+<label>هل يعاني الطفل من أمراض؟</label>
+<select name="maladie" id="maladie" onchange="toggleMaladie()">
+  <option value="لا">لا</option>
+  <option value="نعم">نعم</option>
+</select>
+
+<div id="maladie_details" style="display:none;">
+  <label>اذكر الأمراض</label>
+  <input type="text" name="details_maladie">
+</div>
+
+<br>
+
+<label>هل سبق أن أُصيب الطفل بأمراض خطيرة أو مكث في المستشفى؟</label>
+<select name="hospitalisation" id="hospitalisation" onchange="toggleHosp()">
+  <option value="لا">لا</option>
+  <option value="نعم">نعم</option>
+</select>
+
+<div id="hospitalisation_details" style="display:none;">
+  <label>اذكر التفاصيل</label>
+  <input type="text" name="details_hosp">
+</div>
+
+<br>
+
+<label>هل يتناول الطفل أدوية بصفة منتظمة؟</label>
+<select name="medicaments" id="medicaments" onchange="toggleMed()">
+  <option value="لا">لا</option>
+  <option value="نعم">نعم</option>
+</select>
+
+<div id="med_details" style="display:none;">
+  <label>اذكر الأدوية</label>
+  <input type="text" name="details_med">
+</div>
+
+<!-- ================= التاريخ العصبي ================= -->
+<h3>2- التاريخ العصبي</h3>
+
+<label>هل تعرض الطفل لإصابة على مستوى الرأس؟</label>
+<select name="traumatisme" id="trauma" onchange="toggleTrauma()">
+  <option value="لا">لا</option>
+  <option value="نعم">نعم</option>
+</select>
+
+<div id="trauma_details" style="display:none;">
+
+  <label>تاريخ الإصابة</label>
+  <div style="display:flex; gap:10px;">
+        <input type="date" name="date_trauma">
+  </div>
+
+  <label>شدة الإصابة</label>
+  <select name="trauma_severity">
+    <option>خفيفة</option>
+    <option>متوسطة</option>
+    <option>شديدة</option>
+  </select>
+
+  <label>النتائج / العواقب</label>
+  <input type="text" name="trauma_result">
+
+</div>
+
+<br>
+
+<label>هل عانى الطفل من نوبات تشنج أو فقدان وعي؟</label>
+<select name="epilepsie" id="epilepsie" onchange="toggleEpilepsie()">
+  <option value="لا">لا</option>
+  <option value="نعم">نعم</option>
+</select>
+
+<div id="epilepsie_details" style="display:none;">
+
+  <label>عدد النوبات</label>
+  <input type="number" name="nb_crises">
+
+  <label>مدة النوبات</label>
+  <input type="text" name="duree_crises">
+
+  <label>نوع النوبات</label>
+  <input type="text" name="type_crises">
+
+</div>
+
+<br>
+
+<label>هل سبق أن تابع الطفل عند طبيب أعصاب؟</label>
+<select name="neurologue" id="neuro" onchange="toggleNeuro()">
+  <option value="لا">لا</option>
+  <option value="نعم">نعم</option>
+</select>
+
+<div id="neuro_details" style="display:none;">
+  <label>اذكر السبب</label>
+  <input type="text" name="details_neuro">
+</div>
+
+<br><br>
+
+<button type="submit">التالي ➡️</button>
+
+</form>
+
+<!-- ================= JavaScript ================= -->
+<script>
+
+function toggleMaladie(){
+    let v = document.getElementById("maladie").value;
+    document.getElementById("maladie_details").style.display = (v==="نعم")?"block":"none";
+}
+
+function toggleHosp(){
+    let v = document.getElementById("hospitalisation").value;
+    document.getElementById("hospitalisation_details").style.display = (v==="نعم")?"block":"none";
+}
+
+function toggleMed(){
+    let v = document.getElementById("medicaments").value;
+    document.getElementById("med_details").style.display = (v==="نعم")?"block":"none";
+}
+
+function toggleTrauma(){
+    let v = document.getElementById("trauma").value;
+    document.getElementById("trauma_details").style.display = (v==="نعم")?"block":"none";
+}
+
+function toggleEpilepsie(){
+    let v = document.getElementById("epilepsie").value;
+    document.getElementById("epilepsie_details").style.display = (v==="نعم")?"block":"none";
+}
+
+function toggleNeuro(){
+    let v = document.getElementById("neuro").value;
+    document.getElementById("neuro_details").style.display = (v==="نعم")?"block":"none";
+}
+
+</script>
+
+</body>
+</html>
